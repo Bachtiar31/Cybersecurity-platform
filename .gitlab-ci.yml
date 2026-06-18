@@ -1,0 +1,20 @@
+stages:
+  - test
+  - security
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+
+test:
+  stage: test
+  image: python:3.11
+  script:
+    - pip install -r requirements.txt
+    - python -c "from app import create_app; app = create_app(); print('App OK')"
+
+include:
+  - template: Security/SAST.gitlab-ci.yml

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Vulnerability Tracker{% endblock %}
+{% block page_title %}<i class="fas fa-bug me-2"></i>Vulnerability Tracker{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+<div class="col"><div class="stat-card text-center"><div class="number text-danger">{{ stats.critical }}</div><div class="text-muted">Critical</div></div></div>
+<div class="col"><div class="stat-card text-center"><div class="number" style="color:#ea580c">{{ stats.high }}</div><div class="text-muted">High</div></div></div>
+<div class="col"><div class="stat-card text-center"><div class="number text-warning">{{ stats.medium }}</div><div class="text-muted">Medium</div></div></div>
+<div class="col"><div class="stat-card text-center"><div class="number text-success">{{ stats.low }}</div><div class="text-muted">Low</div></div></div>
+<div class="col"><div class="stat-card text-center"><div class="number text-info">{{ stats.open }}</div><div class="text-muted">Open</div></div></div>
+<div class="col"><div class="stat-card text-center"><div class="number text-success">{{ stats.resolved }}</div><div class="text-muted">Resolved</div></div></div>
+</div>
+<div class="d-flex justify-content-between mb-3"><h6 class="mb-0">All Vulnerabilities</h6><a href="{{ url_for('tracker.add_vulnerability') }}" class="btn btn-cyber btn-sm"><i class="fas fa-plus me-1"></i>Add</a></div>
+<div class="card"><div class="card-body p-0"><table class="table table-hover mb-0" style="color:#e0e6f0"><thead><tr><th>Title</th><th>CVE</th><th>Severity</th><th>Status</th><th>Date</th><th>Action</th></tr></thead><tbody>{% for v in vulns %}<tr><td>{{ v.title }}</td><td>{{ v.cve_id or '-' }}</td><td><span class="badge badge-{{ v.severity }}">{{ v.severity }}</span></td><td>{{ v.status }}</td><td>{{ v.created_at.strftime('%d/%m/%Y') }}</td><td><form method="POST" action="{{ url_for('tracker.update_vulnerability', vuln_id=v.id) }}" class="d-inline"><select name="status" class="form-select form-select-sm d-inline w-auto"><option value="open">Open</option><option value="in_progress">In Progress</option><option value="resolved">Resolved</option></select><button type="submit" class="btn btn-sm btn-cyber">Update</button></form></td></tr>{% else %}<tr><td colspan="6" class="text-center text-muted py-3">Belum ada vulnerability</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

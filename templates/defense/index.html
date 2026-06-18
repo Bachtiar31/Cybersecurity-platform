@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Defense{% endblock %}
+{% block page_title %}<i class="fas fa-shield-alt me-2"></i>Defense & Monitoring{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+<div class="col-md-4"><a href="{{ url_for('defense.ids') }}" class="text-decoration-none"><div class="stat-card text-center"><i class="fas fa-bell fa-3x text-danger mb-3"></i><h5>IDS</h5></div></a></div>
+<div class="col-md-4"><a href="{{ url_for('defense.log_analyzer') }}" class="text-decoration-none"><div class="stat-card text-center"><i class="fas fa-chart-bar fa-3x text-info mb-3"></i><h5>Log Analyzer</h5></div></a></div>
+<div class="col-md-4"><a href="{{ url_for('defense.firewall_manager') }}" class="text-decoration-none"><div class="stat-card text-center"><i class="fas fa-fire fa-3x text-warning mb-3"></i><h5>Firewall Manager</h5></div></a></div>
+</div>
+<div class="card"><div class="card-header"><h6 class="mb-0">Recent IDS Alerts</h6></div><div class="card-body p-0"><table class="table table-hover mb-0" style="color:#e0e6f0"><thead><tr><th>Type</th><th>Source IP</th><th>Severity</th><th>Time</th></tr></thead><tbody>{% for a in alerts %}<tr><td>{{ a.alert_type }}</td><td>{{ a.source_ip }}</td><td><span class="badge badge-{{ a.severity }}">{{ a.severity }}</span></td><td>{{ a.created_at.strftime('%d/%m %H:%M') }}</td></tr>{% else %}<tr><td colspan="4" class="text-center text-muted py-3">Belum ada alert</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

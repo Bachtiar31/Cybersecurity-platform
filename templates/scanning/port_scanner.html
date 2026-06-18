@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Port Scanner{% endblock %}
+{% block page_title %}<i class="fas fa-network-wired me-2"></i>Port Scanner{% endblock %}
+{% block content %}
+<div class="row">
+<div class="col-md-5"><div class="card"><div class="card-header"><h6 class="mb-0">Scan Configuration</h6></div><div class="card-body"><form method="POST"><div class="mb-3"><label class="form-label">Target IP/Hostname</label><input type="text" name="target" class="form-control" placeholder="192.168.1.1" required></div><div class="mb-3"><label class="form-label">Port Range</label><input type="text" name="port_range" class="form-control" value="1-1024"></div><button type="submit" class="btn btn-cyber w-100"><i class="fas fa-play me-2"></i>Start Scan</button></form></div></div></div>
+<div class="col-md-7">{% if result %}<div class="card"><div class="card-header"><h6 class="mb-0">Results: {{ result.get('target','') }}</h6></div><div class="card-body">{% if result.get('error') %}<div class="alert alert-danger">{{ result.error }}</div>{% else %}<p>Found <strong class="text-info">{{ result.total }}</strong> open ports</p><table class="table table-hover" style="color:#e0e6f0"><thead><tr><th>Port</th><th>Service</th><th>Status</th></tr></thead><tbody>{% for p in result.open_ports %}<tr><td><strong>{{ p.port }}</strong></td><td>{{ p.service }}</td><td><span class="badge bg-success">OPEN</span></td></tr>{% else %}<tr><td colspan="3" class="text-center text-muted">No open ports</td></tr>{% endfor %}</tbody></table>{% endif %}</div></div>{% endif %}</div>
+</div>
+{% endblock %}

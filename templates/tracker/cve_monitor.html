@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}CVE Monitor{% endblock %}
+{% block page_title %}<i class="fas fa-exclamation-triangle me-2"></i>CVE Monitor{% endblock %}
+{% block content %}
+<div class="card"><div class="card-header"><h6 class="mb-0">Latest CVEs</h6></div><div class="card-body p-0"><table class="table table-hover mb-0" style="color:#e0e6f0"><thead><tr><th>CVE ID</th><th>Summary</th><th>CVSS</th></tr></thead><tbody>{% for cve in cves %}<tr><td><strong class="text-info">{{ cve.get('id','-') }}</strong></td><td>{{ cve.get('summary','-')[:100] }}...</td><td>{% if cve.get('cvss') %}<span class="badge {% if cve.cvss>=9 %}badge-critical{% elif cve.cvss>=7 %}badge-high{% elif cve.cvss>=4 %}badge-medium{% else %}badge-low{% endif %}">{{ cve.cvss }}</span>{% else %}-{% endif %}</td></tr>{% else %}<tr><td colspan="3" class="text-center text-muted py-3">Tidak dapat memuat CVE data</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

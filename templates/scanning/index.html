@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Scanning{% endblock %}
+{% block page_title %}<i class="fas fa-search me-2"></i>Scanning Tools{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+<div class="col-md-4"><a href="{{ url_for('scanning.port_scanner') }}" class="text-decoration-none"><div class="stat-card text-center"><i class="fas fa-network-wired fa-3x text-info mb-3"></i><h5>Port Scanner</h5></div></a></div>
+<div class="col-md-4"><a href="{{ url_for('scanning.subdomain_enumerator') }}" class="text-decoration-none"><div class="stat-card text-center"><i class="fas fa-sitemap fa-3x text-warning mb-3"></i><h5>Subdomain Enum</h5></div></a></div>
+<div class="col-md-4"><a href="{{ url_for('scanning.web_vulnerability_scanner') }}" class="text-decoration-none"><div class="stat-card text-center"><i class="fas fa-globe fa-3x text-danger mb-3"></i><h5>Web Vuln Scanner</h5></div></a></div>
+</div>
+<div class="card"><div class="card-header"><h6 class="mb-0">Scan History</h6></div><div class="card-body p-0"><table class="table table-hover mb-0" style="color:#e0e6f0"><thead><tr><th>Type</th><th>Target</th><th>Time</th></tr></thead><tbody>{% for s in scans %}<tr><td><span class="badge bg-info">{{ s.scan_type }}</span></td><td>{{ s.target }}</td><td>{{ s.created_at.strftime('%d/%m/%Y %H:%M') }}</td></tr>{% else %}<tr><td colspan="3" class="text-center text-muted py-3">Belum ada scan</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

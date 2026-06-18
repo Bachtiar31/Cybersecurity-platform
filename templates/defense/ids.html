@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}IDS{% endblock %}
+{% block page_title %}<i class="fas fa-bell me-2"></i>Intrusion Detection System{% endblock %}
+{% block content %}
+<div class="row">
+<div class="col-md-6"><div class="card"><div class="card-header"><h6 class="mb-0">Analyze Log</h6></div><div class="card-body"><form method="POST"><div class="mb-3"><label class="form-label">Paste Log Content</label><textarea name="log_text" class="form-control" rows="10" placeholder="Paste server log here..." required></textarea></div><button type="submit" class="btn btn-cyber w-100"><i class="fas fa-search me-2"></i>Analyze</button></form></div></div></div>
+<div class="col-md-6">{% if result %}<div class="card"><div class="card-header"><h6 class="mb-0">Detected: {{ result.total }} Alerts</h6></div><div class="card-body p-0"><table class="table table-hover mb-0" style="color:#e0e6f0"><thead><tr><th>Type</th><th>IP</th><th>Severity</th></tr></thead><tbody>{% for a in result.alerts %}<tr><td>{{ a.type }}</td><td>{{ a.ip }}</td><td><span class="badge badge-{{ a.severity }}">{{ a.severity }}</span></td></tr>{% else %}<tr><td colspan="3" class="text-center text-success">No threats detected</td></tr>{% endfor %}</tbody></table></div></div>{% endif %}</div>
+</div>
+{% endblock %}

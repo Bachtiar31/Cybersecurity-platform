@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}<i class="fas fa-tachometer-alt me-2"></i>Security Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+<div class="col"><div class="stat-card text-center"><div class="number text-info">{{ stats.total_scans }}</div><div class="text-muted">Total Scans</div></div></div>
+<div class="col"><div class="stat-card text-center"><div class="number text-warning">{{ stats.total_pentests }}</div><div class="text-muted">Pentest Logs</div></div></div>
+<div class="col"><div class="stat-card text-center"><div class="number text-danger">{{ stats.open_vulns }}</div><div class="text-muted">Open Vulns</div></div></div>
+<div class="col"><div class="stat-card text-center"><div class="number text-danger">{{ stats.critical_vulns }}</div><div class="text-muted">Critical</div></div></div>
+<div class="col"><div class="stat-card text-center"><div class="number" style="color:#ea580c">{{ stats.ids_alerts }}</div><div class="text-muted">IDS Alerts</div></div></div>
+</div>
+<div class="row g-3">
+<div class="col-md-6"><div class="card"><div class="card-header"><h6 class="mb-0"><i class="fas fa-search me-2"></i>Recent Scans</h6></div><div class="card-body p-0"><table class="table table-hover mb-0" style="color:#e0e6f0"><thead><tr><th>Type</th><th>Target</th><th>Time</th></tr></thead><tbody>{% for s in recent_scans %}<tr><td><span class="badge bg-info">{{ s.scan_type }}</span></td><td>{{ s.target[:30] }}</td><td>{{ s.created_at.strftime('%d/%m %H:%M') }}</td></tr>{% else %}<tr><td colspan="3" class="text-center text-muted">Belum ada scan</td></tr>{% endfor %}</tbody></table></div></div></div>
+<div class="col-md-6"><div class="card"><div class="card-header"><h6 class="mb-0"><i class="fas fa-bug me-2"></i>Recent Vulnerabilities</h6></div><div class="card-body p-0"><table class="table table-hover mb-0" style="color:#e0e6f0"><thead><tr><th>Title</th><th>Severity</th><th>Status</th></tr></thead><tbody>{% for v in recent_vulns %}<tr><td>{{ v.title[:30] }}</td><td><span class="badge badge-{{ v.severity }}">{{ v.severity }}</span></td><td>{{ v.status }}</td></tr>{% else %}<tr><td colspan="3" class="text-center text-muted">Belum ada vulnerability</td></tr>{% endfor %}</tbody></table></div></div></div>
+<div class="col-md-6"><div class="card"><div class="card-header"><h6 class="mb-0"><i class="fas fa-bell me-2"></i>IDS Alerts</h6></div><div class="card-body p-0"><table class="table table-hover mb-0" style="color:#e0e6f0"><thead><tr><th>Type</th><th>Source IP</th><th>Severity</th></tr></thead><tbody>{% for a in recent_alerts %}<tr><td>{{ a.alert_type }}</td><td>{{ a.source_ip }}</td><td><span class="badge badge-{{ a.severity }}">{{ a.severity }}</span></td></tr>{% else %}<tr><td colspan="3" class="text-center text-muted">Belum ada alert</td></tr>{% endfor %}</tbody></table></div></div></div>
+<div class="col-md-6"><div class="card"><div class="card-header"><h6 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>Audit Log</h6></div><div class="card-body p-0"><table class="table table-hover mb-0" style="color:#e0e6f0"><thead><tr><th>Action</th><th>Detail</th><th>Time</th></tr></thead><tbody>{% for log in audit_logs %}<tr><td>{{ log.action }}</td><td>{{ log.detail[:30] }}</td><td>{{ log.created_at.strftime('%d/%m %H:%M') }}</td></tr>{% else %}<tr><td colspan="3" class="text-center text-muted">Belum ada log</td></tr>{% endfor %}</tbody></table></div></div></div>
+</div>
+{% endblock %}
